@@ -1,0 +1,630 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .tri-wrap { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); font-size: var(--cds-font-size-body); }
+  .tri-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+  .tri-lede { margin: 0; max-width: 46em; line-height: 1.5; }
+  .tri-lede + .tri-lede { margin-top: var(--cds-gap-sm); }
+  .tri-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  .tri-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); max-width: 60em; }
+  .tri-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .tri-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .tri-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-xs); }
+  .tri-num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 0; line-height: 1.15; }
+  .tri-unit { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+  .tri-foot { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .tri-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); padding: 0; list-style: none; }
+  .tri-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+  .tri-mark { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--color-fg); margin-right: 6px; vertical-align: middle; }
+  .tri-chart { position: relative; min-height: 300px; }
+  .tri-chart.tri-short { min-height: 240px; }
+  .tri-chart svg { display: block; width: 100%; }
+  .tri-chart .tick text, .tri-chart .tri-axis-text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .tri-chart .domain { display: none; }
+  .tri-chart .tick line { stroke: var(--cds-chart-grid); }
+  .tri-tip { position: absolute; top: 0; left: 0; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 2; }
+  .tri-tip b { display: block; font-weight: var(--cds-font-weight-medium); margin-bottom: 2px; }
+  .tri-tip span { display: block; color: var(--cds-text-secondary); }
+  .tri-scroll { overflow-x: auto; }
+  .tri-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .tri-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .tri-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .tri-table .tri-r { text-align: right; }
+  .tri-table .tri-now td { font-weight: var(--cds-font-weight-medium); }
+  .tri-table .tri-wide { min-width: 16em; }
+  .tri-details summary { cursor: pointer; color: var(--color-fg-muted); }
+  .tri-details p { max-width: 46em; line-height: 1.5; color: var(--color-fg-muted); }
+</style>
+
+<div class="tri-wrap">
+  <header id="top">
+    <h1 class="tri-title">Road to IRONMAN 70.3 Santa Cruz</h1>
+    <p class="tri-lede">Race day is Sunday, September 12, 2027: a 1.2 mile swim, a 56 mile bike and a 13.1 mile run. This is week <b data-draw="tw" data-source="thisweek" data-field="week" data-row="0">—</b> of <b data-draw="tw" data-source="thisweek" data-field="weeks_total" data-row="0">—</b>, in the <b data-draw="tw" data-source="thisweek" data-field="phase" data-row="0">—</b> phase, with <b data-draw="tw" data-source="thisweek" data-field="hours" data-row="0">—</b> hours planned.</p>
+    <p class="tri-lede" id="baseline">In the ten full weeks before this one, Strava shows <b data-draw="bl" data-source="baseline" data-field="avg_h" data-row="0">—</b> hours of training a week on average: <b data-draw="bl" data-source="baseline" data-field="runs" data-row="0">—</b> runs, <b data-draw="bl" data-source="baseline" data-field="swims" data-row="0">—</b> swims, <b data-draw="bl" data-source="baseline" data-field="rides" data-row="0">—</b> rides and <b data-draw="bl" data-source="baseline" data-field="strength" data-row="0">—</b> strength sessions. The longest run was <b data-draw="bl" data-source="baseline" data-field="longest_run_mi" data-row="0">—</b> miles.</p>
+    <p class="tri-lede" id="alltime">Since your first activity on <b data-draw="at" data-source="alltime" data-field="first" data-row="0">—</b>, Strava holds <b data-draw="at" data-source="alltime" data-field="activities" data-row="0">—</b> swims, rides, runs and strength sessions totalling <b data-draw="at" data-source="alltime" data-field="hours" data-row="0">—</b> hours. The longest run is <b data-draw="at" data-source="alltime" data-field="longest_run_mi" data-row="0">—</b> miles, on <b data-draw="at" data-source="alltime" data-field="longest_run_day" data-row="0">—</b>.</p>
+  </header>
+
+  <section id="this-week" class="tri-tiles">
+    <div class="tri-card" id="tile-countdown">
+      <p class="tri-label">Days to race</p>
+      <p class="tri-num"><span data-draw="countdown">—</span></p>
+      <p class="tri-foot">Until September 12, 2027</p>
+    </div>
+    <div class="tri-card" id="tile-done">
+      <p class="tri-label">Done this week</p>
+      <p class="tri-num"><span data-draw="done" data-source="weekly" data-field="done_h" data-row="11">—</span> <span class="tri-unit">h</span></p>
+      <p class="tri-foot">Of <span data-draw="tw" data-source="thisweek" data-field="hours" data-row="0">—</span> h planned, week of <span data-draw="tw" data-source="thisweek" data-field="start" data-row="0">—</span></p>
+    </div>
+    <div class="tri-card" id="tile-ride">
+      <p class="tri-label">Long ride this week</p>
+      <p class="tri-num"><span data-draw="tw" data-source="thisweek" data-field="long_ride_h" data-row="0">—</span> <span class="tri-unit">h</span></p>
+      <p class="tri-foot">Race bike leg is 56 mi</p>
+    </div>
+    <div class="tri-card" id="tile-run">
+      <p class="tri-label">Long run this week</p>
+      <p class="tri-num"><span data-draw="tw" data-source="thisweek" data-field="long_run_mi" data-row="0">—</span> <span class="tri-unit">mi</span></p>
+      <p class="tri-foot">Race run leg is 13.1 mi</p>
+    </div>
+    <div class="tri-card" id="tile-swim">
+      <p class="tri-label">Long swim this week</p>
+      <p class="tri-num"><span data-draw="tw" data-source="thisweek" data-field="long_swim_yd" data-row="0">—</span> <span class="tri-unit">yd</span></p>
+      <p class="tri-foot">Race swim leg is about 2,110 yd</p>
+    </div>
+  </section>
+
+  <section id="completed">
+    <h2 class="tri-h2">Completed hours per week against the plan</h2>
+    <p class="tri-sub">The last 12 weeks from Strava, by moving time. Swims, rides, runs and weight training count; walks and hikes do not. The black line is the plan's target for weeks since the plan began on December 7, 2026.</p>
+    <ul class="tri-legend">
+      <li><span class="tri-sw"></span>Swim</li>
+      <li><span class="tri-sw"></span>Bike</li>
+      <li><span class="tri-sw"></span>Run</li>
+      <li><span class="tri-sw"></span>Strength</li>
+      <li><span class="tri-mark"></span>Plan target</li>
+    </ul>
+    <div class="tri-chart tri-short dash-skeleton" id="completed-chart" data-draw="actual" data-source="weekly"></div>
+  </section>
+
+  <section id="history">
+    <h2 class="tri-h2">Training hours per month since you joined Strava</h2>
+    <p class="tri-sub">Every month from your first activity, by moving time. Walks and hikes are left out.</p>
+    <ul class="tri-legend">
+      <li><span class="tri-sw"></span>Swim</li>
+      <li><span class="tri-sw"></span>Bike</li>
+      <li><span class="tri-sw"></span>Run</li>
+      <li><span class="tri-sw"></span>Strength</li>
+    </ul>
+    <div class="tri-chart tri-short dash-skeleton" id="history-chart" data-draw="history" data-source="monthly"></div>
+  </section>
+
+  <section id="volume">
+    <h2 class="tri-h2">Planned hours per week, by discipline</h2>
+    <p class="tri-sub">All 40 weeks from December 7, 2026 to race week. Every fourth week is a lighter recovery week until the peak block. The outlined bar is the current week.</p>
+    <ul class="tri-legend">
+      <li><span class="tri-sw"></span>Swim</li>
+      <li><span class="tri-sw"></span>Bike</li>
+      <li><span class="tri-sw"></span>Run</li>
+      <li><span class="tri-sw"></span>Strength</li>
+    </ul>
+    <div class="tri-chart dash-skeleton" id="volume-chart" data-draw="volume" data-source="plan"></div>
+  </section>
+
+  <section id="next-weeks">
+    <h2 class="tri-h2">This week and the next three</h2>
+    <p class="tri-sub">Weekly targets from the plan. Long sessions are the single longest ride, run and swim of the week.</p>
+    <div class="tri-scroll">
+      <table class="tri-table" id="next-table" data-source="plan" data-row-key="week">
+        <thead>
+          <tr>
+            <th data-field="week">Week</th>
+            <th data-field="start">Starts</th>
+            <th data-field="phase">Phase</th>
+            <th data-field="load">Type</th>
+            <th data-field="hours" class="tri-r">Hours</th>
+            <th data-field="long_ride_h" class="tri-r">Long ride (h)</th>
+            <th data-field="long_run_mi" class="tri-r">Long run (mi)</th>
+            <th data-field="long_swim_yd" class="tri-r">Long swim (yd)</th>
+          </tr>
+        </thead>
+        <tbody data-draw="next"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="phases">
+    <h2 class="tri-h2">Phases from now to race day</h2>
+    <p class="tri-sub">Average hours are per week across the phase, recovery weeks included.</p>
+    <div class="tri-scroll">
+      <table class="tri-table" id="phase-table" data-source="phases" data-row-key="phase">
+        <thead>
+          <tr>
+            <th data-field="phase">Phase</th>
+            <th data-field="start">Starts</th>
+            <th data-field="end">Ends</th>
+            <th data-field="weeks" class="tri-r">Weeks</th>
+            <th data-field="avg_hours" class="tri-r">Avg hours</th>
+            <th data-field="focus" class="tri-wide">Focus</th>
+          </tr>
+        </thead>
+        <tbody data-draw="phases"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="tri-details" id="method">
+    <summary>How this plan was built</summary>
+    <p>Claude wrote the plan on December 9, 2026 from the Strava history at that date: about 1.8 hours a week over the ten weeks to December 6, a longest run of 4.1 miles, three swims and no rides. Weekly hours ramp in a straight line from 3 to 10 over 35 weeks, with every fourth week cut to 70% until the peak block, then a two-week taper and race week. The share of time on the bike starts at 30% and rises to about half, because riding starts from zero and the bike is 56 of the 70.3 miles. The long ride builds to 3.5 hours, the long run to 12 miles and the long swim to 2,400 yards. The plan does not change by itself when Strava does. Garmin is not used on this page.</p>
+  </details>
+</div>
+
+<script>
+  var KEYS = ['swim_h', 'bike_h', 'run_h', 'strength_h'];
+  var NAMES = ['Swim', 'Bike', 'Run', 'Strength'];
+  var parseDay = d3.utcParse('%Y-%m-%d');
+  var isoDay = d3.utcFormat('%Y-%m-%d');
+  var fmtDay = d3.utcFormat('%b %-d');
+  var fmtMonth = d3.utcFormat('%b');
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayStr() {
+    var t = new Date();
+    return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
+  }
+  function thisMonday() { return d3.utcMonday.floor(parseDay(todayStr())); }
+  function weekOf(s) { var d = parseDay(String(s).slice(0, 10)); return d ? isoDay(d3.utcMonday.floor(d)) : ''; }
+  function discipline(sport) {
+    var s = String(sport);
+    if (s === 'Swim') return 'swim_h';
+    if (s.indexOf('Ride') >= 0 || s === 'Handcycle' || s === 'Velomobile') return 'bike_h';
+    if (s === 'Run' || s === 'TrailRun' || s === 'VirtualRun') return 'run_h';
+    if (s === 'WeightTraining' || s === 'Workout' || s === 'Crossfit') return 'strength_h';
+    return '';
+  }
+  function round(v, n) { var k = Math.pow(10, n); return Math.round(v * k) / k; }
+  function currentIndex(rows) {
+    var t = todayStr();
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i].start) <= t && t <= String(rows[i].end)) return i;
+    }
+    return t < String(rows[0].start) ? 0 : rows.length - 1;
+  }
+  function showDay(s) { var d = parseDay(String(s)); return d ? fmtDay(d) : String(s); }
+  function cell(text, cls) {
+    var td = document.createElement('td');
+    td.textContent = text;
+    if (cls) td.className = cls;
+    return td;
+  }
+  function note(el, text) {
+    var p = document.createElement('p');
+    p.className = 'tri-sub';
+    p.textContent = text;
+    el.appendChild(p);
+  }
+  function placeTip(el, tip, ev, H) {
+    tip.hidden = false;
+    var box = el.getBoundingClientRect();
+    var px = ev.clientX - box.left, py = ev.clientY - box.top;
+    var left = px + 12;
+    if (left + tip.offsetWidth > box.width) left = Math.max(0, px - tip.offsetWidth - 12);
+    tip.style.left = left + 'px';
+    tip.style.top = Math.max(0, Math.min(py - 10, H - tip.offsetHeight)) + 'px';
+  }
+  function fillTip(tip, head, lines) {
+    tip.replaceChildren();
+    var b = document.createElement('b');
+    b.textContent = head;
+    tip.appendChild(b);
+    lines.forEach(function (s) { var sp = document.createElement('span'); sp.textContent = s; tip.appendChild(sp); });
+  }
+
+  dash.loader('strava', {
+    description: 'Reads every page of Strava activities, up to 1,000, and flattens each to one row: id, name, sport, local start, moving and elapsed seconds, miles and swim yards.',
+    fn: function (ctx) {
+      var all = [];
+      function take(a, page) {
+        if (!a || !Array.isArray(a.activities)) throw new Error('Strava returned no activity list.');
+        all = all.concat(a.activities);
+        if (a.has_next_page !== true || !a.end_cursor) return false;
+        if (page >= 10) return true;
+        return Promise.resolve(ctx.call('list_activities', { first: 100, use_preferred_units: true, after: a.end_cursor }))
+          .then(function (b) { return take(b, page + 1); });
+      }
+      return Promise.resolve(take(ctx.answer, 1)).then(function (cut) {
+        return {
+          data: all.map(function (x) {
+            var s = x.summary || {};
+            return {
+              id: String(x.id), name: x.name == null ? '' : String(x.name), sport_type: String(x.sport_type),
+              start_local: String(x.start_local),
+              moving_time_s: +s.moving_time || 0, elapsed_time_s: +s.elapsed_time || 0,
+              distance_mi: +s.distance || 0, swim_distance_yd: s.swim_distance == null ? null : +s.swim_distance
+            };
+          }),
+          columns: ['id', 'name', 'sport_type', 'start_local', 'moving_time_s', 'elapsed_time_s', 'distance_mi', 'swim_distance_yd'],
+          truncated: cut
+        };
+      });
+    }
+  });
+
+  dash.calc('thisweek', {
+    title: 'This week in the plan',
+    description: "The plan's row for the week that contains today's date, plus the number of weeks in the plan.",
+    inputs: ['plan'],
+    fn: function (plan) {
+      if (!plan || !plan.length) return [];
+      var r = plan[currentIndex(plan)];
+      return [{
+        week: +r.week, weeks_total: plan.length, phase: r.phase, start: r.start,
+        hours: +r.hours, long_ride_h: +r.long_ride_h, long_run_mi: +r.long_run_mi, long_swim_yd: +r.long_swim_yd
+      }];
+    }
+  });
+
+  dash.calc('phases', {
+    title: 'Plan phases',
+    description: 'One row per phase: first and last day, number of weeks and mean weekly hours.',
+    inputs: ['plan'],
+    fn: function (plan) {
+      if (!plan || !plan.length) return [];
+      return d3.groups(plan, function (r) { return r.phase; }).map(function (g) {
+        var rows = g[1];
+        return {
+          phase: g[0], start: rows[0].start, end: rows[rows.length - 1].end, weeks: rows.length,
+          avg_hours: round(d3.mean(rows, function (r) { return +r.hours; }), 1),
+          focus: rows[0].focus
+        };
+      });
+    }
+  });
+
+  dash.calc('weekly', {
+    title: 'Completed hours per week',
+    description: 'Strava moving time summed by Monday-to-Sunday week and discipline for the last 12 weeks, beside the plan target. Walks and hikes are left out. The last row is the current week.',
+    inputs: ['plan', 'strava'],
+    fn: function (plan, activities) {
+      var cur = thisMonday();
+      var target = {};
+      (plan || []).forEach(function (r) { target[String(r.start)] = +r.hours; });
+      return d3.utcMonday.range(d3.utcMonday.offset(cur, -11), d3.utcMonday.offset(cur, 1)).map(function (w) {
+        var key = isoDay(w);
+        var o = { week_start: key, swim_h: 0, bike_h: 0, run_h: 0, strength_h: 0, sessions: 0 };
+        (activities || []).forEach(function (a) {
+          var d = discipline(a.sport_type);
+          if (!d || weekOf(a.start_local) !== key) return;
+          o[d] += (+a.moving_time_s || 0) / 3600;
+          o.sessions += 1;
+        });
+        o.done_h = round(o.swim_h + o.bike_h + o.run_h + o.strength_h, 1);
+        KEYS.forEach(function (k) { o[k] = round(o[k], 2); });
+        o.plan_h = target[key] == null ? null : target[key];
+        return o;
+      });
+    }
+  });
+
+  dash.calc('baseline', {
+    title: 'Baseline before this week',
+    description: 'Strava activities in the ten full Monday-to-Sunday weeks before the current one: mean hours a week by moving time, sessions by discipline and the longest run. Walks and hikes are left out.',
+    inputs: ['strava'],
+    fn: function (activities) {
+      var cur = thisMonday(), from = isoDay(d3.utcMonday.offset(cur, -10)), to = isoDay(cur);
+      var o = { weeks: 10, from: from, hours: 0, runs: 0, swims: 0, rides: 0, strength: 0, longest_run_mi: 0 };
+      (activities || []).forEach(function (a) {
+        var day = String(a.start_local).slice(0, 10), d = discipline(a.sport_type);
+        if (!d || day < from || day >= to) return;
+        o.hours += (+a.moving_time_s || 0) / 3600;
+        if (d === 'run_h') { o.runs += 1; o.longest_run_mi = Math.max(o.longest_run_mi, +a.distance_mi || 0); }
+        if (d === 'swim_h') o.swims += 1;
+        if (d === 'bike_h') o.rides += 1;
+        if (d === 'strength_h') o.strength += 1;
+      });
+      o.avg_h = round(o.hours / 10, 1);
+      o.hours = round(o.hours, 1);
+      o.longest_run_mi = round(o.longest_run_mi, 1);
+      return [o];
+    }
+  });
+
+  document.querySelectorAll('.tri-legend').forEach(function (ul) {
+    ul.querySelectorAll('.tri-sw').forEach(function (s, i) { s.style.background = dash.colors[i % dash.colors.length]; });
+  });
+
+  dash.draw('countdown', function (el) {
+    var t = new Date();
+    var days = Math.round((new Date(2027, 8, 12) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+    el.textContent = String(Math.max(0, days));
+  });
+
+  function one(id, row) {
+    return function (el) {
+      var g = dash.data(id);
+      var r = g.status === 'ok' && g.data && g.data.length ? g.data[row < 0 ? g.data.length - 1 : row] : null;
+      if (!r) { el.textContent = '—'; return; }
+      var f = el.dataset.field, v = r[f];
+      el.textContent = v == null ? '—' : f === 'start' ? showDay(v) : String(v);
+    };
+  }
+  dash.draw('tw', one('thisweek', 0));
+  dash.draw('bl', one('baseline', 0));
+  dash.draw('done', one('weekly', -1));
+
+  dash.draw('next', function (el) {
+    var g = dash.data('plan');
+    el.replaceChildren();
+    if (g.status === 'loading') return;
+    if (g.status !== 'ok' || !g.data.length) {
+      var tr0 = document.createElement('tr');
+      var td0 = cell(g.status === 'error' ? 'The plan could not be loaded.' : 'No plan rows yet.');
+      td0.colSpan = 8;
+      tr0.appendChild(td0);
+      el.appendChild(tr0);
+      return;
+    }
+    var i0 = currentIndex(g.data);
+    g.data.slice(i0, i0 + 4).forEach(function (r, i) {
+      var tr = document.createElement('tr');
+      if (i === 0) tr.className = 'tri-now';
+      tr.dataset.key = String(r.week);
+      tr.append(cell(String(r.week)), cell(showDay(r.start)), cell(String(r.phase)), cell(String(r.load)),
+        cell(String(r.hours), 'tri-r'), cell(String(r.long_ride_h), 'tri-r'), cell(String(r.long_run_mi), 'tri-r'), cell(String(r.long_swim_yd), 'tri-r'));
+      el.appendChild(tr);
+    });
+  });
+
+  dash.draw('phases', function (el) {
+    var g = dash.data('phases');
+    el.replaceChildren();
+    if (g.status === 'loading') return;
+    if (g.status !== 'ok' || !g.data || !g.data.length) {
+      var tr0 = document.createElement('tr');
+      var td0 = cell(g.status === 'error' ? 'The plan could not be loaded.' : 'No plan rows yet.');
+      td0.colSpan = 6;
+      tr0.appendChild(td0);
+      el.appendChild(tr0);
+      return;
+    }
+    g.data.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(String(r.phase));
+      tr.append(cell(String(r.phase)), cell(showDay(r.start)), cell(showDay(r.end)), cell(String(r.weeks), 'tri-r'),
+        cell(String(r.avg_hours), 'tri-r'), cell(String(r.focus)));
+      el.appendChild(tr);
+    });
+  });
+
+  dash.draw('actual', function (el) {
+    var g = dash.data('weekly');
+    el.classList.toggle('dash-skeleton', g.status === 'loading');
+    el.replaceChildren();
+    if (g.status === 'loading') return;
+    if (g.status !== 'ok' || !g.data || !g.data.length) {
+      note(el, g.status === 'error' ? 'Strava activities could not be loaded, so this chart is empty.' : 'Completed training shows here once Strava activities load.');
+      return;
+    }
+    var rows = g.data;
+    var W = Math.max(280, el.clientWidth), H = 240;
+    var m = { top: 12, right: 8, bottom: 26, left: 34 };
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H)
+      .attr('role', 'img')
+      .attr('aria-label', 'Stacked bars of completed training hours per week by discipline for the last 12 weeks, with the plan target marked on weeks since the plan began.');
+    var x = d3.scaleBand().domain(rows.map(function (r) { return r.week_start; })).range([m.left, W - m.right]).padding(0.3);
+    var top = d3.max(rows, function (r) { return Math.max(+r.done_h || 0, +r.plan_h || 0); }) || 1;
+    var y = d3.scaleLinear().domain([0, top]).nice(4).range([H - m.bottom, m.top]);
+    svg.append('g').attr('transform', 'translate(' + m.left + ',0)')
+      .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.left - m.right)).tickPadding(6));
+    svg.append('g').selectAll('g').data(d3.stack().keys(KEYS)(rows)).join('g')
+      .style('fill', function (d, i) { return dash.colors[i % dash.colors.length]; })
+      .selectAll('rect').data(function (d) { return d; }).join('rect')
+      .attr('x', function (d) { return x(d.data.week_start); })
+      .attr('width', x.bandwidth())
+      .attr('y', function (d) { return y(d[1]); })
+      .attr('height', function (d) { return Math.max(0, y(d[0]) - y(d[1])); });
+    svg.append('g').selectAll('line').data(rows.filter(function (r) { return r.plan_h != null; })).join('line')
+      .attr('x1', function (r) { return x(r.week_start) - 4; })
+      .attr('x2', function (r) { return x(r.week_start) + x.bandwidth() + 4; })
+      .attr('y1', function (r) { return y(+r.plan_h); })
+      .attr('y2', function (r) { return y(+r.plan_h); })
+      .style('stroke', 'var(--color-fg)').style('stroke-width', 2);
+    var every = W < 520 ? 3 : W < 760 ? 2 : 1;
+    rows.forEach(function (r, i) {
+      if ((rows.length - 1 - i) % every) return;
+      svg.append('text').attr('class', 'tri-axis-text').attr('text-anchor', 'middle')
+        .attr('x', x(r.week_start) + x.bandwidth() / 2).attr('y', H - 8).text(showDay(r.week_start));
+    });
+    var tip = document.createElement('div');
+    tip.className = 'tri-tip';
+    tip.hidden = true;
+    el.appendChild(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', function (r) { return x(r.week_start) - x.step() * x.padding() / 2; })
+      .attr('width', x.step())
+      .attr('y', m.top).attr('height', H - m.top - m.bottom)
+      .style('fill', 'transparent')
+      .on('pointermove pointerdown', function (ev, r) {
+        var lines = ['Done ' + r.done_h + ' h in ' + r.sessions + ' sessions'];
+        if (r.plan_h != null) lines.push('Plan ' + r.plan_h + ' h');
+        KEYS.forEach(function (k, i) { lines.push(NAMES[i] + ' ' + r[k] + ' h'); });
+        fillTip(tip, 'Week of ' + showDay(r.week_start), lines);
+        placeTip(el, tip, ev, H);
+      })
+      .on('pointerleave', function () { tip.hidden = true; });
+  });
+
+  dash.calc('monthly', {
+    title: 'Hours per month',
+    description: 'Strava moving time summed by calendar month and discipline, from the month of the first activity to this month. Walks and hikes are left out.',
+    inputs: ['strava'],
+    fn: function (activities) {
+      var acts = (activities || []).filter(function (a) { return discipline(a.sport_type); });
+      if (!acts.length) return [];
+      var first = d3.min(acts, function (a) { return String(a.start_local).slice(0, 7); });
+      var end = d3.utcMonth.offset(d3.utcMonth.floor(parseDay(todayStr())), 1);
+      return d3.utcMonth.range(parseDay(first + '-01'), end).map(function (mth) {
+        var key = isoDay(mth).slice(0, 7);
+        var o = { month: key, swim_h: 0, bike_h: 0, run_h: 0, strength_h: 0, sessions: 0 };
+        acts.forEach(function (a) {
+          if (String(a.start_local).slice(0, 7) !== key) return;
+          o[discipline(a.sport_type)] += (+a.moving_time_s || 0) / 3600;
+          o.sessions += 1;
+        });
+        o.done_h = round(o.swim_h + o.bike_h + o.run_h + o.strength_h, 1);
+        KEYS.forEach(function (k) { o[k] = round(o[k], 2); });
+        return o;
+      });
+    }
+  });
+
+  dash.calc('alltime', {
+    title: 'All of Strava',
+    description: 'Every swim, ride, run and strength session on Strava: the count, total hours by moving time, first day and longest run. Walks and hikes are left out.',
+    inputs: ['strava'],
+    fn: function (activities) {
+      var acts = (activities || []).filter(function (a) { return discipline(a.sport_type); });
+      if (!acts.length) return [];
+      var longDay = d3.utcFormat('%B %-d, %Y');
+      var o = { activities: acts.length, hours: 0, longest_run_mi: 0, longest_run_day: '', first: '' };
+      acts.forEach(function (a) {
+        o.hours += (+a.moving_time_s || 0) / 3600;
+        if (discipline(a.sport_type) === 'run_h' && (+a.distance_mi || 0) > o.longest_run_mi) {
+          o.longest_run_mi = +a.distance_mi;
+          o.longest_run_day = longDay(parseDay(String(a.start_local).slice(0, 10)));
+        }
+      });
+      o.first = longDay(parseDay(d3.min(acts, function (a) { return String(a.start_local).slice(0, 10); })));
+      o.hours = round(o.hours, 1);
+      o.longest_run_mi = round(o.longest_run_mi, 1);
+      return [o];
+    }
+  });
+
+  dash.draw('at', one('alltime', 0));
+
+  dash.draw('history', function (el) {
+    var g = dash.data('monthly');
+    el.classList.toggle('dash-skeleton', g.status === 'loading');
+    el.replaceChildren();
+    if (g.status === 'loading') return;
+    if (g.status !== 'ok' || !g.data || !g.data.length) {
+      note(el, g.status === 'error' ? 'Strava activities could not be loaded, so this chart is empty.' : 'Your Strava history shows here once activities load.');
+      return;
+    }
+    var rows = g.data;
+    var W = Math.max(280, el.clientWidth), H = 240;
+    var m = { top: 12, right: 8, bottom: 26, left: 34 };
+    var monthLabel = d3.utcFormat('%b %y');
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H)
+      .attr('role', 'img')
+      .attr('aria-label', 'Stacked bars of training hours per month by discipline, from the first Strava activity to this month.');
+    var x = d3.scaleBand().domain(rows.map(function (r) { return r.month; })).range([m.left, W - m.right]).padding(0.25);
+    var y = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return +r.done_h || 0; }) || 1]).nice(4).range([H - m.bottom, m.top]);
+    svg.append('g').attr('transform', 'translate(' + m.left + ',0)')
+      .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.left - m.right)).tickPadding(6));
+    svg.append('g').selectAll('g').data(d3.stack().keys(KEYS)(rows)).join('g')
+      .style('fill', function (d, i) { return dash.colors[i % dash.colors.length]; })
+      .selectAll('rect').data(function (d) { return d; }).join('rect')
+      .attr('x', function (d) { return x(d.data.month); })
+      .attr('width', x.bandwidth())
+      .attr('y', function (d) { return y(d[1]); })
+      .attr('height', function (d) { return Math.max(0, y(d[0]) - y(d[1])); });
+    var every = Math.max(1, Math.ceil(rows.length * 48 / (W - m.left - m.right)));
+    rows.forEach(function (r, i) {
+      if ((rows.length - 1 - i) % every) return;
+      svg.append('text').attr('class', 'tri-axis-text').attr('text-anchor', 'middle')
+        .attr('x', x(r.month) + x.bandwidth() / 2).attr('y', H - 8).text(monthLabel(parseDay(r.month + '-01')));
+    });
+    var tip = document.createElement('div');
+    tip.className = 'tri-tip';
+    tip.hidden = true;
+    el.appendChild(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', function (r) { return x(r.month) - x.step() * x.padding() / 2; })
+      .attr('width', x.step())
+      .attr('y', m.top).attr('height', H - m.top - m.bottom)
+      .style('fill', 'transparent')
+      .on('pointermove pointerdown', function (ev, r) {
+        var lines = ['Total ' + r.done_h + ' h in ' + r.sessions + ' sessions'];
+        KEYS.forEach(function (k, i) { lines.push(NAMES[i] + ' ' + r[k] + ' h'); });
+        fillTip(tip, d3.utcFormat('%B %Y')(parseDay(r.month + '-01')), lines);
+        placeTip(el, tip, ev, H);
+      })
+      .on('pointerleave', function () { tip.hidden = true; });
+  });
+
+  dash.draw('volume', function (el) {
+    var g = dash.data('plan');
+    el.classList.toggle('dash-skeleton', g.status === 'loading');
+    el.replaceChildren();
+    if (g.status === 'loading') return;
+    if (g.status !== 'ok' || !g.data.length) {
+      note(el, g.status === 'error' ? 'The plan could not be loaded, so this chart is empty.' : 'No plan rows to draw yet.');
+      return;
+    }
+    var rows = g.data.map(function (r) {
+      var o = { week: +r.week, start: String(r.start), end: String(r.end), phase: String(r.phase), load: String(r.load), hours: +r.hours };
+      KEYS.forEach(function (k) { o[k] = +r[k] || 0; });
+      return o;
+    });
+    var now = currentIndex(rows);
+    var W = Math.max(280, el.clientWidth), H = 300;
+    var m = { top: 26, right: 8, bottom: 26, left: 34 };
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H)
+      .attr('role', 'img')
+      .attr('aria-label', 'Stacked bars of planned weekly training hours by discipline for 40 weeks, rising from 3 hours to 10 before the taper.');
+    var x = d3.scaleBand().domain(rows.map(function (r) { return r.week; })).range([m.left, W - m.right]).padding(0.18);
+    var y = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return r.hours; })]).nice(4).range([H - m.bottom, m.top]);
+
+    svg.append('g').attr('transform', 'translate(' + m.left + ',0)')
+      .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.left - m.right)).tickPadding(6));
+
+    var starts = [];
+    rows.forEach(function (r, i) { if (i === 0 || rows[i - 1].phase !== r.phase) starts.push(i); });
+    starts.forEach(function (i, n) {
+      var x0 = x(rows[i].week) - x.step() * x.padding() / 2;
+      var last = n + 1 < starts.length ? starts[n + 1] - 1 : rows.length - 1;
+      var x1 = x(rows[last].week) + x.bandwidth();
+      if (i > 0) svg.append('line').attr('x1', x0).attr('x2', x0).attr('y1', m.top - 14).attr('y2', H - m.bottom).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '2 3');
+      var t = svg.append('text').attr('class', 'tri-axis-text').attr('x', x0 + 4).attr('y', m.top - 8).text(rows[i].phase);
+      if (t.node().getComputedTextLength() + 6 > x1 - x0) t.remove();
+    });
+
+    svg.append('g').selectAll('g').data(d3.stack().keys(KEYS)(rows)).join('g')
+      .style('fill', function (d, i) { return dash.colors[i % dash.colors.length]; })
+      .selectAll('rect').data(function (d) { return d; }).join('rect')
+      .attr('x', function (d) { return x(d.data.week); })
+      .attr('width', x.bandwidth())
+      .attr('y', function (d) { return y(d[1]); })
+      .attr('height', function (d) { return Math.max(0, y(d[0]) - y(d[1])); });
+
+    var cur = rows[now];
+    svg.append('rect').attr('x', x(cur.week) - 1.5).attr('width', x.bandwidth() + 3)
+      .attr('y', y(cur.hours) - 1.5).attr('height', y(0) - y(cur.hours) + 1.5)
+      .style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
+
+    var every = W < 520 ? 2 : 1, seen = 0;
+    rows.forEach(function (r, i) {
+      var mo = r.start.slice(0, 7);
+      if (i > 0 && rows[i - 1].start.slice(0, 7) === mo) return;
+      if (seen++ % every) return;
+      svg.append('text').attr('class', 'tri-axis-text').attr('x', x(r.week)).attr('y', H - 8).text(fmtMonth(parseDay(r.start)));
+    });
+
+    var tip = document.createElement('div');
+    tip.className = 'tri-tip';
+    tip.hidden = true;
+    el.appendChild(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', function (r) { return x(r.week) - x.step() * x.padding() / 2; })
+      .attr('width', x.step())
+      .attr('y', m.top).attr('height', H - m.top - m.bottom)
+      .style('fill', 'transparent')
+      .on('pointermove pointerdown', function (ev, r) {
+        var lines = [r.phase + (r.load === 'Recovery' ? ', recovery week' : ''), 'Total ' + r.hours + ' h'];
+        KEYS.forEach(function (k, i) { lines.push(NAMES[i] + ' ' + r[k] + ' h'); });
+        fillTip(tip, 'Week ' + r.week + ' · ' + showDay(r.start) + ' to ' + showDay(r.end), lines);
+        placeTip(el, tip, ev, H);
+      })
+      .on('pointerleave', function () { tip.hidden = true; });
+  });
+</script>

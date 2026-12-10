@@ -1,0 +1,758 @@
+{
+"as_of": "2026-12-09",
+"source": "Strava list_activities, read 2026-12-09; names and places left out",
+"activities": [
+{
+"start": "2026-12-08T20:39:19",
+"sport": "Swim",
+"moving_s": 1196,
+"elapsed_s": 3604,
+"mi": 1.09,
+"swim_yd": 1925
+},
+{
+"start": "2026-12-07T19:23:52",
+"sport": "TrailRun",
+"moving_s": 1877,
+"elapsed_s": 2619,
+"mi": 3.1,
+"swim_yd": null
+},
+{
+"start": "2026-12-04T19:33:50",
+"sport": "Swim",
+"moving_s": 1554,
+"elapsed_s": 2203,
+"mi": 0.6,
+"swim_yd": 1050
+},
+{
+"start": "2026-12-03T19:16:02",
+"sport": "TrailRun",
+"moving_s": 2736,
+"elapsed_s": 3175,
+"mi": 4.04,
+"swim_yd": null
+},
+{
+"start": "2026-11-16T20:53:46",
+"sport": "Swim",
+"moving_s": 1594,
+"elapsed_s": 2576,
+"mi": 0.68,
+"swim_yd": 1200
+},
+{
+"start": "2026-11-14T19:36:11",
+"sport": "TrailRun",
+"moving_s": 2324,
+"elapsed_s": 2487,
+"mi": 3.12,
+"swim_yd": null
+},
+{
+"start": "2026-11-10T19:08:54",
+"sport": "TrailRun",
+"moving_s": 2572,
+"elapsed_s": 3074,
+"mi": 3.92,
+"swim_yd": null
+},
+{
+"start": "2026-11-06T19:46:09",
+"sport": "TrailRun",
+"moving_s": 2725,
+"elapsed_s": 3172,
+"mi": 3.91,
+"swim_yd": null
+},
+{
+"start": "2026-11-05T18:51:07",
+"sport": "WeightTraining",
+"moving_s": 2461,
+"elapsed_s": 2461,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-11-03T19:26:48",
+"sport": "TrailRun",
+"moving_s": 2874,
+"elapsed_s": 3607,
+"mi": 3.89,
+"swim_yd": null
+},
+{
+"start": "2026-11-01T16:05:00",
+"sport": "Walk",
+"moving_s": 5694,
+"elapsed_s": 5865,
+"mi": 4.43,
+"swim_yd": null
+},
+{
+"start": "2026-10-31T12:09:35",
+"sport": "TrailRun",
+"moving_s": 1812,
+"elapsed_s": 2473,
+"mi": 2.69,
+"swim_yd": null
+},
+{
+"start": "2026-10-28T17:17:20",
+"sport": "WeightTraining",
+"moving_s": 1937,
+"elapsed_s": 1937,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-10-25T19:19:37",
+"sport": "TrailRun",
+"moving_s": 2970,
+"elapsed_s": 3528,
+"mi": 4.1,
+"swim_yd": null
+},
+{
+"start": "2026-10-22T16:29:45",
+"sport": "WeightTraining",
+"moving_s": 2865,
+"elapsed_s": 2865,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-10-21T20:03:23",
+"sport": "TrailRun",
+"moving_s": 753,
+"elapsed_s": 1293,
+"mi": 0.91,
+"swim_yd": null
+},
+{
+"start": "2026-10-20T19:15:22",
+"sport": "TrailRun",
+"moving_s": 2834,
+"elapsed_s": 3203,
+"mi": 4.02,
+"swim_yd": null
+},
+{
+"start": "2026-10-17T14:33:13",
+"sport": "TrailRun",
+"moving_s": 1985,
+"elapsed_s": 3203,
+"mi": 2.1,
+"swim_yd": null
+},
+{
+"start": "2026-10-15T19:24:59",
+"sport": "TrailRun",
+"moving_s": 1958,
+"elapsed_s": 3806,
+"mi": 2.88,
+"swim_yd": null
+},
+{
+"start": "2026-10-14T19:54:44",
+"sport": "WeightTraining",
+"moving_s": 2543,
+"elapsed_s": 2543,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-10-13T18:57:58",
+"sport": "WeightTraining",
+"moving_s": 3041,
+"elapsed_s": 3041,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-10-08T19:00:37",
+"sport": "TrailRun",
+"moving_s": 1326,
+"elapsed_s": 1645,
+"mi": 1.92,
+"swim_yd": null
+},
+{
+"start": "2026-10-07T17:16:28",
+"sport": "WeightTraining",
+"moving_s": 2653,
+"elapsed_s": 2653,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-10-05T17:37:33",
+"sport": "WeightTraining",
+"moving_s": 3559,
+"elapsed_s": 3559,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-10-03T14:52:14",
+"sport": "TrailRun",
+"moving_s": 2716,
+"elapsed_s": 3199,
+"mi": 2.02,
+"swim_yd": null
+},
+{
+"start": "2026-10-02T15:23:16",
+"sport": "WeightTraining",
+"moving_s": 3802,
+"elapsed_s": 3802,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-10-01T18:58:57",
+"sport": "TrailRun",
+"moving_s": 1936,
+"elapsed_s": 2129,
+"mi": 2.74,
+"swim_yd": null
+},
+{
+"start": "2026-09-30T19:33:09",
+"sport": "WeightTraining",
+"moving_s": 2069,
+"elapsed_s": 2069,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-09-29T19:17:26",
+"sport": "TrailRun",
+"moving_s": 1784,
+"elapsed_s": 1921,
+"mi": 2.52,
+"swim_yd": null
+},
+{
+"start": "2026-09-28T16:56:36",
+"sport": "WeightTraining",
+"moving_s": 3415,
+"elapsed_s": 3415,
+"mi": 0.0,
+"swim_yd": null
+},
+{
+"start": "2026-09-27T18:04:22",
+"sport": "TrailRun",
+"moving_s": 2104,
+"elapsed_s": 2683,
+"mi": 3.23,
+"swim_yd": null
+},
+{
+"start": "2026-08-30T19:16:28",
+"sport": "TrailRun",
+"moving_s": 2133,
+"elapsed_s": 2848,
+"mi": 3.08,
+"swim_yd": null
+},
+{
+"start": "2026-08-13T18:43:41",
+"sport": "TrailRun",
+"moving_s": 2410,
+"elapsed_s": 3115,
+"mi": 3.61,
+"swim_yd": null
+},
+{
+"start": "2026-07-27T20:17:08",
+"sport": "TrailRun",
+"moving_s": 2997,
+"elapsed_s": 3310,
+"mi": 4.24,
+"swim_yd": null
+},
+{
+"start": "2026-07-23T20:50:43",
+"sport": "TrailRun",
+"moving_s": 1118,
+"elapsed_s": 1549,
+"mi": 1.65,
+"swim_yd": null
+},
+{
+"start": "2026-07-16T21:00:49",
+"sport": "TrailRun",
+"moving_s": 1064,
+"elapsed_s": 1285,
+"mi": 1.65,
+"swim_yd": null
+},
+{
+"start": "2026-07-12T18:47:51",
+"sport": "TrailRun",
+"moving_s": 1114,
+"elapsed_s": 2005,
+"mi": 1.61,
+"swim_yd": null
+},
+{
+"start": "2026-07-06T19:37:45",
+"sport": "TrailRun",
+"moving_s": 1802,
+"elapsed_s": 3187,
+"mi": 2.75,
+"swim_yd": null
+},
+{
+"start": "2026-06-29T20:05:50",
+"sport": "TrailRun",
+"moving_s": 2105,
+"elapsed_s": 2232,
+"mi": 2.2,
+"swim_yd": null
+},
+{
+"start": "2026-06-23T19:03:21",
+"sport": "TrailRun",
+"moving_s": 1527,
+"elapsed_s": 1770,
+"mi": 2.15,
+"swim_yd": null
+},
+{
+"start": "2026-06-21T10:24:52",
+"sport": "TrailRun",
+"moving_s": 1431,
+"elapsed_s": 1537,
+"mi": 2.01,
+"swim_yd": null
+},
+{
+"start": "2026-06-18T18:39:17",
+"sport": "TrailRun",
+"moving_s": 2512,
+"elapsed_s": 2998,
+"mi": 3.24,
+"swim_yd": null
+},
+{
+"start": "2026-06-13T10:54:54",
+"sport": "TrailRun",
+"moving_s": 1605,
+"elapsed_s": 1765,
+"mi": 2.32,
+"swim_yd": null
+},
+{
+"start": "2026-06-08T08:43:37",
+"sport": "Run",
+"moving_s": 1343,
+"elapsed_s": 1422,
+"mi": 2.04,
+"swim_yd": null
+},
+{
+"start": "2026-06-03T13:07:21",
+"sport": "TrailRun",
+"moving_s": 2100,
+"elapsed_s": 2594,
+"mi": 2.88,
+"swim_yd": null
+},
+{
+"start": "2026-05-31T11:37:59",
+"sport": "TrailRun",
+"moving_s": 1940,
+"elapsed_s": 2247,
+"mi": 2.68,
+"swim_yd": null
+},
+{
+"start": "2026-05-25T11:11:06",
+"sport": "TrailRun",
+"moving_s": 988,
+"elapsed_s": 1084,
+"mi": 1.32,
+"swim_yd": null
+},
+{
+"start": "2026-05-20T10:55:45",
+"sport": "TrailRun",
+"moving_s": 801,
+"elapsed_s": 935,
+"mi": 1.14,
+"swim_yd": null
+},
+{
+"start": "2026-05-09T15:31:12",
+"sport": "Run",
+"moving_s": 2374,
+"elapsed_s": 2990,
+"mi": 3.19,
+"swim_yd": null
+},
+{
+"start": "2026-04-26T15:43:18",
+"sport": "TrailRun",
+"moving_s": 2295,
+"elapsed_s": 2513,
+"mi": 3.16,
+"swim_yd": null
+},
+{
+"start": "2026-04-18T15:39:08",
+"sport": "TrailRun",
+"moving_s": 2730,
+"elapsed_s": 3136,
+"mi": 3.7,
+"swim_yd": null
+},
+{
+"start": "2026-04-15T17:47:09",
+"sport": "TrailRun",
+"moving_s": 1559,
+"elapsed_s": 1864,
+"mi": 2.19,
+"swim_yd": null
+},
+{
+"start": "2026-03-31T17:33:00",
+"sport": "TrailRun",
+"moving_s": 2533,
+"elapsed_s": 2602,
+"mi": 3.19,
+"swim_yd": null
+},
+{
+"start": "2026-03-21T08:37:24",
+"sport": "TrailRun",
+"moving_s": 12471,
+"elapsed_s": 12608,
+"mi": 13.34,
+"swim_yd": null
+},
+{
+"start": "2026-03-14T11:36:36",
+"sport": "TrailRun",
+"moving_s": 2523,
+"elapsed_s": 2816,
+"mi": 3.51,
+"swim_yd": null
+},
+{
+"start": "2026-02-20T15:53:10",
+"sport": "TrailRun",
+"moving_s": 2354,
+"elapsed_s": 2689,
+"mi": 3.44,
+"swim_yd": null
+},
+{
+"start": "2026-02-12T20:22:57",
+"sport": "Run",
+"moving_s": 87,
+"elapsed_s": 1862,
+"mi": 0.26,
+"swim_yd": null
+},
+{
+"start": "2026-02-09T18:12:01",
+"sport": "TrailRun",
+"moving_s": 1161,
+"elapsed_s": 1816,
+"mi": 1.77,
+"swim_yd": null
+},
+{
+"start": "2026-02-07T17:19:52",
+"sport": "TrailRun",
+"moving_s": 2622,
+"elapsed_s": 3485,
+"mi": 3.76,
+"swim_yd": null
+},
+{
+"start": "2026-01-31T14:23:46",
+"sport": "Run",
+"moving_s": 1824,
+"elapsed_s": 2981,
+"mi": 2.61,
+"swim_yd": null
+},
+{
+"start": "2026-01-18T13:31:07",
+"sport": "TrailRun",
+"moving_s": 2232,
+"elapsed_s": 2768,
+"mi": 3.18,
+"swim_yd": null
+},
+{
+"start": "2026-01-11T11:04:05",
+"sport": "TrailRun",
+"moving_s": 2140,
+"elapsed_s": 2142,
+"mi": 3.0,
+"swim_yd": null
+},
+{
+"start": "2025-11-25T13:05:37",
+"sport": "TrailRun",
+"moving_s": 749,
+"elapsed_s": 797,
+"mi": 1.22,
+"swim_yd": null
+},
+{
+"start": "2025-11-16T10:32:38",
+"sport": "TrailRun",
+"moving_s": 1190,
+"elapsed_s": 1542,
+"mi": 1.7,
+"swim_yd": null
+},
+{
+"start": "2025-10-26T15:20:59",
+"sport": "TrailRun",
+"moving_s": 2670,
+"elapsed_s": 2761,
+"mi": 3.42,
+"swim_yd": null
+},
+{
+"start": "2025-10-09T14:52:13",
+"sport": "TrailRun",
+"moving_s": 1218,
+"elapsed_s": 1221,
+"mi": 1.69,
+"swim_yd": null
+},
+{
+"start": "2025-10-02T15:23:27",
+"sport": "TrailRun",
+"moving_s": 2473,
+"elapsed_s": 2482,
+"mi": 3.04,
+"swim_yd": null
+},
+{
+"start": "2025-09-21T08:04:07",
+"sport": "TrailRun",
+"moving_s": 4850,
+"elapsed_s": 4945,
+"mi": 6.32,
+"swim_yd": null
+},
+{
+"start": "2025-09-18T17:36:26",
+"sport": "TrailRun",
+"moving_s": 1378,
+"elapsed_s": 1464,
+"mi": 1.71,
+"swim_yd": null
+},
+{
+"start": "2025-09-01T11:34:51",
+"sport": "TrailRun",
+"moving_s": 3825,
+"elapsed_s": 5170,
+"mi": 4.11,
+"swim_yd": null
+},
+{
+"start": "2025-08-21T14:52:55",
+"sport": "TrailRun",
+"moving_s": 1274,
+"elapsed_s": 1291,
+"mi": 1.72,
+"swim_yd": null
+},
+{
+"start": "2025-08-08T16:28:02",
+"sport": "TrailRun",
+"moving_s": 1554,
+"elapsed_s": 1592,
+"mi": 1.9,
+"swim_yd": null
+},
+{
+"start": "2025-08-03T07:55:08",
+"sport": "Run",
+"moving_s": 1360,
+"elapsed_s": 1403,
+"mi": 1.73,
+"swim_yd": null
+},
+{
+"start": "2025-08-01T17:20:48",
+"sport": "TrailRun",
+"moving_s": 3112,
+"elapsed_s": 3147,
+"mi": 3.75,
+"swim_yd": null
+},
+{
+"start": "2025-07-20T10:35:55",
+"sport": "TrailRun",
+"moving_s": 1368,
+"elapsed_s": 1495,
+"mi": 1.83,
+"swim_yd": null
+},
+{
+"start": "2025-07-19T09:32:58",
+"sport": "TrailRun",
+"moving_s": 1871,
+"elapsed_s": 2089,
+"mi": 2.61,
+"swim_yd": null
+},
+{
+"start": "2025-07-14T19:01:47",
+"sport": "Walk",
+"moving_s": 1015,
+"elapsed_s": 1226,
+"mi": 1.21,
+"swim_yd": null
+},
+{
+"start": "2025-06-28T14:08:18",
+"sport": "TrailRun",
+"moving_s": 2037,
+"elapsed_s": 2230,
+"mi": 2.58,
+"swim_yd": null
+},
+{
+"start": "2025-06-20T16:02:34",
+"sport": "TrailRun",
+"moving_s": 570,
+"elapsed_s": 595,
+"mi": 0.95,
+"swim_yd": null
+},
+{
+"start": "2025-06-08T17:51:48",
+"sport": "TrailRun",
+"moving_s": 622,
+"elapsed_s": 1716,
+"mi": 1.39,
+"swim_yd": null
+},
+{
+"start": "2025-05-31T20:00:49",
+"sport": "Walk",
+"moving_s": 4574,
+"elapsed_s": 10988,
+"mi": 4.7,
+"swim_yd": null
+},
+{
+"start": "2025-05-30T16:37:21",
+"sport": "TrailRun",
+"moving_s": 1460,
+"elapsed_s": 1565,
+"mi": 2.05,
+"swim_yd": null
+},
+{
+"start": "2025-05-28T11:15:53",
+"sport": "Walk",
+"moving_s": 2572,
+"elapsed_s": 3347,
+"mi": 2.14,
+"swim_yd": null
+},
+{
+"start": "2025-05-23T19:25:13",
+"sport": "TrailRun",
+"moving_s": 1046,
+"elapsed_s": 1091,
+"mi": 1.51,
+"swim_yd": null
+},
+{
+"start": "2025-05-18T15:26:22",
+"sport": "TrailRun",
+"moving_s": 1616,
+"elapsed_s": 1734,
+"mi": 2.07,
+"swim_yd": null
+},
+{
+"start": "2025-05-16T16:37:45",
+"sport": "Walk",
+"moving_s": 6611,
+"elapsed_s": 43582,
+"mi": 5.23,
+"swim_yd": null
+},
+{
+"start": "2025-05-14T20:30:40",
+"sport": "Run",
+"moving_s": 41,
+"elapsed_s": 352,
+"mi": 0.07,
+"swim_yd": null
+},
+{
+"start": "2025-05-12T14:52:49",
+"sport": "TrailRun",
+"moving_s": 1626,
+"elapsed_s": 1737,
+"mi": 2.03,
+"swim_yd": null
+},
+{
+"start": "2025-05-10T18:06:57",
+"sport": "TrailRun",
+"moving_s": 1685,
+"elapsed_s": 1825,
+"mi": 2.23,
+"swim_yd": null
+},
+{
+"start": "2025-05-10T18:03:47",
+"sport": "Walk",
+"moving_s": 179,
+"elapsed_s": 179,
+"mi": 0.14,
+"swim_yd": null
+},
+{
+"start": "2025-05-10T17:34:45",
+"sport": "TrailRun",
+"moving_s": 1635,
+"elapsed_s": 1725,
+"mi": 1.67,
+"swim_yd": null
+},
+{
+"start": "2025-05-04T13:34:54",
+"sport": "Walk",
+"moving_s": 2478,
+"elapsed_s": 2600,
+"mi": 2.21,
+"swim_yd": null
+},
+{
+"start": "2025-05-03T15:35:55",
+"sport": "TrailRun",
+"moving_s": 3141,
+"elapsed_s": 3621,
+"mi": 3.93,
+"swim_yd": null
+},
+{
+"start": "2025-04-26T16:06:48",
+"sport": "Run",
+"moving_s": 340,
+"elapsed_s": 1130,
+"mi": 0.66,
+"swim_yd": null
+}
+]
+}
